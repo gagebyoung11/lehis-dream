@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Walk Through Lehi’s Dream</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102321;color:#f7ecd3;font:17px/1.6 system-ui,sans-serif}a{color:#f0c987}header,.wrap,footer{max-width:1140px;margin:auto;padding:18px 26px}header{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid #59716a;font-size:.9rem}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05;margin:.12em 0 .3em}h1{font-size:clamp(3.15rem,8vw,7.4rem)}h2{font-size:clamp(2.5rem,6vw,4.7rem)}p{margin:.6em 0 1em}.kicker{color:#f0c987;font-size:.86rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.hero{position:relative;display:grid;align-items:end;min-height:530px;background:#223b34 center 48%/cover;border-radius:8px;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(86deg,#061b18f5 8%,#061b18cc 34%,#061b1830 82%),linear-gradient(0deg,#061b18db,transparent 60%)}.hero div{position:relative;padding:clamp(25px,6vw,70px);max-width:700px}.hero p:not(.kicker){max-width:460px}.cta,button{background:#f0c987;color:#152621;border:1px solid #f0c987;padding:10px 16px;border-radius:6px;font:inherit;font-weight:680;cursor:pointer}button:hover,.cta:hover{background:#ffe1aa}.cta{display:inline-block;text-decoration:none}button.secondary{background:transparent;color:#f7ecd3;border-color:#718880}button.secondary:hover{background:#294941}button:disabled{opacity:.4;cursor:default}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #f0c987;outline-offset:4px}.steps{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.steps button{font-size:.88rem;padding:7px 12px}.steps [aria-current]{background:#f0c987;color:#152621;border-color:#f0c987}.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}.art{margin:0;position:sticky;top:18px}.art img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#243d38}.art figcaption,footer,.muted{color:#c4d2c8;font-size:.92rem}blockquote{margin:20px 0;padding:12px 17px;border-left:2px solid #f0c987;background:#203933;font-family:Georgia,serif;font-size:1.18rem}blockquote a{display:block;font: .86rem/1.4 system-ui,sans-serif;margin-top:8px}.reflection{padding:15px;background:#203933;border:1px solid #49675e;border-radius:8px}.reflection p{margin:.25em 0}textarea{display:block;width:100%;min-height:74px;margin-top:10px;background:#142924;color:inherit;border:1px solid #789189;border-radius:4px;padding:9px;font:inherit}.buttons{display:flex;justify-content:space-between;gap:10px;margin-top:16px}.groups{padding-left:22px}.groups li{margin-bottom:7px}[hidden]{display:none!important}@media(max-width:780px){.story{grid-template-columns:1fr;gap:16px}.art{position:static}.art img{aspect-ratio:16/9}.hero{min-height:420px}}@media(max-width:480px){header,.wrap,footer{padding:12px 14px}header{flex-wrap:wrap}}
+</style><body>
+<header><strong>A Walk Through Lehi’s Dream</strong><a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/8?lang=eng">Read 1 Nephi 8</a></header>
+<main class="wrap"><section class="hero" id="hero"><div><p class="kicker">An illustrated Book of Mormon study</p><h1>A Walk Through<br>Lehi’s Dream</h1><p>Follow Lehi’s dream and Nephi’s vision to see what Jesus Christ makes possible through His Atonement and Resurrection.</p><a class="cta" href="#walk">Begin the walk</a></div></section>
+<section id="walk" aria-label="The walk"><nav class="steps" id="steps" aria-label="Stops along the path"></nav>
+<div class="story"><figure class="art"><img id="art" alt="" referrerpolicy="no-referrer"><figcaption><a id="credit" target="_blank" rel="noopener">Illustration from Book of Mormon Stories</a></figcaption></figure><article>
+<p class="kicker" id="count"></p><h2 id="heading" tabindex="-1"></h2><p id="scene"></p><p id="meaning"></p><p id="refs"></p><ul class="groups" id="groups" hidden></ul>
+<blockquote><span id="quote"></span><a id="speaker" target="_blank" rel="noopener"></a></blockquote>
+<div class="reflection"><label for="note"><strong>Consider your own life</strong></label><p id="prompt"></p><textarea id="note" aria-describedby="prompt" placeholder="Write a reflection if you’d like"></textarea><p class="muted">Notes stay in this browser when local storage is available.</p></div>
+<div class="buttons"><button class="secondary" id="prev">Previous stop</button><button id="next">Next stop</button></div>
+</article></div></section></main>
+
+<script>
+const illustrations=["863ac90b9cd511ed83d9eeeeac1e0de51cca91f5","86692c0a9cd511ed861eeeeeac1ef03bbe0cfc60","8696cbb89cd511eda607eeeeac1e8bcb904aff1e","86f873b89cd511ed8c32eeeeac1e67de53e7bfa6","8728f99b9cd511edbdcaeeeeac1ee14fd8bc31e9","875365019cd511eda44deeeeac1e7a623f0e7293","877e93ae9cd511edb3f6eeeeac1e07b48a047f09","87ebfb829cd511eda44deeeeac1e7a6241d43713","8804dab09cd511edaac3eeeeac1e49993022d69c","1baada32d02f4f45da1562d0830b9f76b1212e2a"];
+const church='https://www.churchofjesuschrist.org';
+const book=church+'/study/manual/book-of-mormon-stories-2024/07-the-tree-of-life?lang=eng';
+const fruit=['Elder Neil L. Andersen','Fruit','2019/10/56andersen','His fruit is plentiful'];
+const bednar=['Elder David A. Bednar','But We Heeded Them Not','2022/04/14bednar','Faith in the Redeemer is a principle of action and of power.'];
+const stops=[
+{title:'The dark wilderness', art:0,alt:'Lehi walking alone in darkness',scene:'A man in white asks Lehi to follow him. Lehi travels for hours through a dark and dreary waste. He prays for mercy, and then he sees a large field.',meaning:"Lehi asks for mercy before he sees a way forward. We can turn to Christ when we feel lost. He understands our pain and offers mercy as we come to Him.",refs:[[8,'4–9']],leader:['Elder Neil L. Andersen','Fruit','2019/10/56andersen','begin by praying to your Heavenly Father.'],prompt:'What would you ask God for if you were honest about where you feel stuck?'},
+{title:'The tree of life',art:1,alt:'Lehi looking up at the bright tree of life',scene:'After his prayer, Lehi sees a tree with fruit that can make a person happy. Later, in his own vision, Nephi sees Mary holding Jesus before he explains what the tree means.',meaning:"The tree represents God’s love. Nephi sees Jesus in Mary’s arms before he explains the tree. He goes on to see Jesus minister and give His life. The Savior shows what God’s love looks like.",refs:[[8,'9–12'],[11,'13–25']],leader:fruit,prompt:'What is one thing Jesus did that helps you understand how God feels about you?'},
+{title:'The fruit',art:5,alt:'A person tasting the fruit of the tree of life',scene:'Lehi tastes the fruit and feels great joy. His first desire is for his family to taste it too.',meaning:"The fruit points to the blessings of Christ’s Atonement. Because He rose, all of us will rise. Because He suffered for our sins, we can repent and be forgiven.",refs:[[8,'10–18'],[15,'36']],leader:['Elder David A. Bednar','What Does the Fruit in Lehi’s Vision Symbolize?','https://www.churchofjesuschrist.org/study/liahona/2020/01/what-does-the-fruit-in-lehis-vision-symbolize?lang=eng','The fruit on the tree is a symbol for the blessings of [Jesus Christ’s] Atonement.'],prompt:'When has following Jesus Christ brought you joy you wanted someone else to experience?'},
+{title:'The path and iron rod',art:4,alt:'A hand gripping the iron rod',scene:'Lehi sees a narrow path alongside an iron rod. The rod runs along the riverbank and leads to the tree.',meaning:"The rod represents the word of God. It leads to the tree just as the scriptures lead us to Christ. Holding fast can mean acting on one thing He teaches, like making amends or choosing to forgive.",refs:[[8,'19–24'],[11,'25'],[15,'23–24']],leader:['President Ezra Taft Benson','The Power of the Word','1986/04/the-power-of-the-word','The word of God, as found in the scriptures, in the words of living prophets, and in personal revelation, has the power to fortify the Saints'],prompt:'What teaching could you remember and act on when you face a hard decision this week?'},
+{title:'The mist of darkness',art:3,alt:'People traveling toward the tree of life',scene:'The mist makes it hard to see the path. Some people wander away, while others keep moving by holding the rod.',meaning:"The mist represents the temptations of the devil. When we lose our way, Christ makes it possible to return. Repentance can start with an honest prayer and one step toward Him.",refs:[[8,'21–24'],[12,'17']],leader:['Sister Ann M. Dibb','Hold On','2009/10/hold-on','He has given us personal prayer, the scriptures, living prophets, and the Holy Ghost to guide us.'],prompt:'What is one step you could take to turn toward Christ when you feel far from Him?'},
+{title:'The river and the building',art:6,alt:'The tree, river, and great and spacious building on opposite sides',scene:'Across the river stands a building full of people who mock those eating the fruit. Some people leave the tree after tasting it. Others stay.',meaning:"The building represents worldly pride, and Nephi describes the river as a gulf separating the wicked from the tree. Some people let the crowd’s ridicule outweigh the joy they had already tasted. When following Jesus costs us approval, we can remember what His love has done for us.",refs:[[8,'25–34'],[12,'16–18'],[15,'26–29']],groups:['Some start on the path and get lost in the mist.','Some taste the fruit and leave when they are mocked.','Some hold fast, taste the fruit, and stay.','Others head toward the building.'],leader:bednar,prompt:'What do you tend to play down around certain people, even though it matters to you?'},
+{title:'Lehi’s invitation',art:2,alt:'Lehi with the fruit as his family stands near the river',scene:'Sariah, Sam, and Nephi come to the tree. Laman and Lemuel do not. After telling his family the dream, Lehi pleads with his sons because he fears losing them from the Lord’s presence.',meaning:"Lehi wants his family to experience the joy he found. We can share how Christ’s forgiveness has helped us and give others room to respond.",refs:[[8,'13–18'],[8,'35–38']],leader:['Elder David A. Bednar','But We Heeded Them Not','2022/04/14bednar','help us always remember our connection with the Lord Jesus Christ'],prompt:'Who would you like to share something good with? How could you invite them while respecting their choice?'},
+{"title":"Jesus Christ, our Redeemer","art":9,"alt":"The risen Jesus Christ appearing to Mary Magdalene","scene":"In his vision, Nephi sees the Son of God minister and give His life. In the New Testament, Mary Magdalene meets Jesus after His Resurrection.","meaning":"Jesus Christ gave His life and rose again. Through Him we can rise from death, be forgiven as we repent, and return to God. This is the hope behind the whole walk.","refs":[[11,"26–33"],["2-ne/9","6–13, 21–23","2 Nephi 9"],["john/20","11–18","John 20"]],"leader":["Elder Neil L. Andersen","Fruit","2019/10/56andersen","Believe in Jesus Christ and the power of His atoning sacrifice."],"prompt":"What does knowing you can come back to Christ change about what you do after a mistake?"}
+];
+
+const get=id=>document.getElementById(id);
+const image=(i,width=800)=>church+'/imgs/'+illustrations[i]+'/full/'+(i===9?','+width:'!'+width+',')+'/0/default';
+get('hero').style.backgroundImage='url("'+image(1,1100)+'")';
+let index=0;
+const answers={};
+function remember(){
+ answers[index]=get('note').value;
+ try{localStorage.setItem('lehis-dream-reflection-'+index,answers[index]);}catch{}
+}
+get('note').addEventListener('input',remember);
+function render(focus=false){
+ const stop=stops[index];
+ get('count').textContent='Stop '+(index+1)+' of '+stops.length;
+ ['scene','meaning','prompt'].forEach(key=>{get(key).textContent=stop[key];});
+ get('heading').textContent=stop.title;
+ const art=get('art'); art.onerror=()=>{art.onerror=null;art.src=image(stop.art,stop.art===9?500:320);}; art.src=image(stop.art,window.devicePixelRatio>1?1280:960);
+ get('art').alt=stop.alt;
+ get('credit').href=stop.art===9?church+'/media/image/art-christ-mary-tomb-mann-1baada3?lang=eng':book; get('credit').textContent=stop.art===9?'Christ Appearing to Mary, by Paul Mann · Church Media Library':'Illustration from Book of Mormon Stories';
+ get('refs').replaceChildren(...stop.refs.flatMap(([chapter,verses,label],i)=>{
+  const link=document.createElement('a');
+  link.href=church+'/study/scriptures/'+(chapter==='john/20'?'nt/':'bofm/')+(label?chapter:'1-ne/'+chapter)+'?lang=eng';
+  link.textContent=(label??'1 Nephi '+chapter)+':'+verses;
+  link.target='_blank';link.rel='noopener';
+  return i ? [' · ',link] : [link];
+ }));
+ get('groups').hidden=!stop.groups;
+ get('groups').replaceChildren(...(stop.groups??[]).map(value=>{
+  const li=document.createElement('li');li.textContent=value;return li;
+ }));
+ const [person,talk,url,quote]=stop.leader;
+ get('quote').textContent='“'+quote+'”';
+ get('speaker').textContent=person+' · '+talk;
+ get('speaker').href=url.startsWith('https:')?url:church+'/study/general-conference/'+url+'?lang=eng';
+ get('note').value=answers[index]??'';
+ try{get('note').value=localStorage.getItem('lehis-dream-reflection-'+index)??get('note').value;}catch{}
+ [...get('steps').children].forEach((button,i)=>{
+  if(i===index)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
+ });
+ get('prev').disabled=index===0;
+ get('next').textContent=index===stops.length-1?'Return to the beginning':'Next stop';
+ if(focus){get('heading').focus({preventScroll:true});get('walk').scrollIntoView({block:'start'});}
+}
+function go(position){index=position;render(true);}
+stops.forEach((stop,i)=>{
+ const tab=document.createElement('button');
+ tab.className='secondary';tab.textContent=stop.title;
+ tab.addEventListener('click',()=>go(i));get('steps').append(tab);
+});
+get('prev').addEventListener('click',()=>go(index-1));
+get('next').addEventListener('click',()=>go((index+1)%stops.length));
+render();
+</script></body></html>
+
+
